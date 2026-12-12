@@ -1,5 +1,5 @@
 /**
- * Level & Stage definitions for Laputa: The Great Escape 1986
+ * Level & Stage definitions for Skyreef Escape
  */
 
 import { StageData } from '../types/game';
@@ -9,7 +9,7 @@ export const STAGES: StageData[] = [
     id: 1,
     title: 'ACT 1: 空中庭園與崩落迴廊',
     subtitle: 'The Floating Garden & Collapsing Hallway',
-    lore: '巴魯斯咒語發動，拉普達底層開始解體！背著希達，踩著古代石階迅速往上爬！',
+    lore: '古老引擎過載，浮空島底層開始解體！背著小雀，踩著古代石階迅速往上爬！',
     targetTime: 45,
     bgGradient: ['#0f172a', '#1e293b'],
     exitX: 520,
@@ -69,9 +69,9 @@ export const STAGES: StageData[] = [
   },
   {
     id: 2,
-    title: 'ACT 2: 王城中樞與巨神兵通道',
+    title: 'ACT 2: 齒輪中樞與石像長廊',
     subtitle: 'Central Citadel & Automaton Chamber',
-    lore: '穆斯卡的特務全力封鎖通往天頂的道路，注意部分風化石階踏上後即將崩落！利用上升氣流橫躍！',
+    lore: '鐵男爵的衛兵全力封鎖通往天頂的道路，注意部分風化石階踏上後即將崩落！利用上升氣流橫躍！',
     targetTime: 45,
     bgGradient: ['#090d16', '#142338'],
     exitX: 520,
@@ -147,9 +147,9 @@ export const STAGES: StageData[] = [
   },
   {
     id: 3,
-    title: 'ACT 3: 聖石巨樹天頂與鼓翼機逃生',
-    subtitle: 'The Aetherium Tree Summit & Flapter Extraction',
-    lore: '城堡核心正在瓦解，巨大的飛行石樹根正升向天空！朵拉媽媽駕駛著鼓翼機在最上層等待救援！快衝！',
+    title: 'ACT 3: 聖石巨樹天頂與熱氣球逃生',
+    subtitle: 'The Summit & Balloon Extraction',
+    lore: '城市核心正在瓦解，巨大的浮光石正在碎裂！瑪格奶奶的熱氣球就在最上層等著你們！快衝！',
     targetTime: 50,
     bgGradient: ['#050811', '#0e1e33'],
     exitX: 520,

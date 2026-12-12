@@ -1,12 +1,12 @@
 /**
- * 8-Bit Pixel Art Canvas Sprites for Laputa: The Great Escape 1986
+ * 8-Bit Pixel Art Canvas Sprites for Skyreef Escape
  */
 
 import { Player, Soldier, Hazard, Gem, Platform } from '../types/game';
 
 export class SpriteRenderer {
   /**
-   * Draw Pazu carrying Sheeta
+   * Draw Rook carrying Wren
    */
   public static drawPlayer(ctx: CanvasRenderingContext2D, p: Player, frame: number) {
     ctx.save();
@@ -23,7 +23,7 @@ export class SpriteRenderer {
       ctx.globalAlpha = 0.4;
     }
 
-    // Levistone Levitation Aura
+    // Glowstone Levitation Aura
     if (p.isHovering) {
       const glowPulse = 18 + Math.sin(frame * 0.2) * 4;
       const gradient = ctx.createRadialGradient(p.w / 2, p.h / 2, 4, p.w / 2, p.h / 2, glowPulse);
@@ -36,76 +36,71 @@ export class SpriteRenderer {
       ctx.fill();
     }
 
-    // 1. Sheeta on Pazu's back (Pink/Ruby Dress, Dark Twin Braids)
-    ctx.fillStyle = '#db2777'; // Sheeta dress
-    ctx.fillRect(2, 10, 10, 14);
+    // 1. Wren riding on Rook's back (teal hooded cloak, short silver hair)
+    ctx.fillStyle = '#0f766e'; // Wren cloak
+    ctx.fillRect(1, 9, 11, 15);
+    ctx.fillStyle = '#e2e8f0'; // silver hair
+    ctx.fillRect(0, 5, 8, 6);
+    const cloakFlap = p.grounded && p.vx !== 0 ? Math.sin(frame * 0.3) * 2 : (p.isHovering ? -3 : 0);
+    ctx.fillStyle = '#115e59';
+    ctx.fillRect(-3, 14 + cloakFlap, 4, 8); // cloak tail flapping
+    // Wren face
+    ctx.fillStyle = '#fde2c8';
+    ctx.fillRect(4, 7, 5, 5);
+    // Yellow star hairclip
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(1, 5, 3, 2);
 
-    // Sheeta hair (Dark brown braids)
-    ctx.fillStyle = '#1c1917';
-    ctx.fillRect(0, 6, 8, 8); // head
-    // Braids bobbing
-    const braidBob = p.grounded && p.vx !== 0 ? Math.sin(frame * 0.3) * 2 : (p.isHovering ? -3 : 0);
-    ctx.fillRect(-2, 12 + braidBob, 4, 6); // left braid
-    ctx.fillRect(0, 14 + braidBob, 3, 5);  // right braid
-
-    // Sheeta face profile
-    ctx.fillStyle = '#fed7aa';
-    ctx.fillRect(4, 7, 5, 6);
-    // Red hairband
-    ctx.fillStyle = '#ef4444';
-    ctx.fillRect(2, 5, 6, 2);
-
-    // 2. Glowing Levistone (飛行石) Pendant around neck!
-    const stoneGlow = Math.sin(frame * 0.25) > 0 ? '#38bdf8' : '#7dd3fc';
+    // 2. Glowstone lantern clipped to Wren's cloak
+    const stoneGlow = Math.sin(frame * 0.25) > 0 ? '#a3e635' : '#d9f99d';
+    ctx.fillStyle = '#78716c';
+    ctx.fillRect(6, 12, 5, 1);
     ctx.fillStyle = stoneGlow;
-    ctx.fillRect(7, 13, 4, 4);
-    // Gold emblem dot in center
-    ctx.fillStyle = '#fbbf24';
-    ctx.fillRect(8, 14, 2, 2);
+    ctx.fillRect(7, 13, 3, 4);
 
-    // 3. Pazu (Heroic Miner Boy)
-    // Pazu Beret / Flat Cap
-    ctx.fillStyle = '#78350f'; // Dark leather cap
-    ctx.fillRect(9, 2, 12, 4);
-    ctx.fillRect(17, 4, 5, 2); // Cap brim
+    // 3. Rook (young airship mechanic)
+    // Brass goggles on a mop of red hair
+    ctx.fillStyle = '#c2410c';
+    ctx.fillRect(9, 1, 12, 5);
+    ctx.fillStyle = '#eab308';
+    ctx.fillRect(12, 3, 3, 3);
+    ctx.fillRect(16, 3, 3, 3);
+    ctx.fillStyle = '#7dd3fc';
+    ctx.fillRect(13, 4, 1, 1);
+    ctx.fillRect(17, 4, 1, 1);
 
-    // Pazu hair under cap
-    ctx.fillStyle = '#451a03';
-    ctx.fillRect(10, 5, 4, 3);
-
-    // Pazu face
+    // Rook face
     ctx.fillStyle = '#fed7aa';
-    ctx.fillRect(11, 5, 8, 6);
-    // Pazu eye
+    ctx.fillRect(11, 6, 8, 5);
     ctx.fillStyle = '#1c1917';
     ctx.fillRect(16, 7, 2, 2);
 
-    // Pazu White Collar & Blue Shirt
-    ctx.fillStyle = '#f8fafc';
-    ctx.fillRect(10, 11, 4, 2);
-    ctx.fillStyle = '#2563eb'; // Blue work shirt
-    ctx.fillRect(8, 12, 12, 10);
+    // Orange scarf & olive mechanic overalls
+    ctx.fillStyle = '#f97316';
+    ctx.fillRect(9, 11, 11, 2);
+    ctx.fillStyle = '#4d7c0f';
+    ctx.fillRect(8, 13, 12, 9);
+    // Tool belt
+    ctx.fillStyle = '#57534e';
+    ctx.fillRect(8, 19, 12, 2);
+    ctx.fillStyle = '#d6d3d1';
+    ctx.fillRect(17, 18, 2, 4);
 
-    // Tan Leather Vest
-    ctx.fillStyle = '#b45309';
-    ctx.fillRect(9, 13, 4, 8);
-    ctx.fillRect(15, 13, 4, 8);
-
-    // Pazu Trousers & Boots (Animated Leg Cycle)
-    ctx.fillStyle = '#d97706'; // Mustard tan work pants
+    // Rook trousers & boots (animated leg cycle)
+    ctx.fillStyle = '#365314'; // olive work pants
     if (p.isHovering) {
       // Hovering floating legs pose
       ctx.fillRect(8, 22, 5, 7);
       ctx.fillRect(14, 21, 5, 6);
       // Brown boots
-      ctx.fillStyle = '#78350f';
+      ctx.fillStyle = '#292524';
       ctx.fillRect(8, 29, 6, 3);
       ctx.fillRect(14, 27, 6, 3);
     } else if (!p.grounded) {
       // Jump pose
       ctx.fillRect(7, 21, 5, 7);
       ctx.fillRect(15, 23, 5, 6);
-      ctx.fillStyle = '#78350f';
+      ctx.fillStyle = '#292524';
       ctx.fillRect(6, 28, 6, 4);
       ctx.fillRect(15, 29, 6, 3);
     } else if (Math.abs(p.vx) > 0.1) {
@@ -124,14 +119,14 @@ export class SpriteRenderer {
         ctx.fillRect(16, 21, 5, 7);
         ctx.fillRect(5, 23, 5, 5);
       }
-      ctx.fillStyle = '#78350f';
+      ctx.fillStyle = '#292524';
       ctx.fillRect(6, 28, 6, 4);
       ctx.fillRect(14, 28, 6, 4);
     } else {
       // Idle standing
       ctx.fillRect(8, 22, 5, 7);
       ctx.fillRect(14, 22, 5, 7);
-      ctx.fillStyle = '#78350f';
+      ctx.fillStyle = '#292524';
       ctx.fillRect(7, 29, 6, 3);
       ctx.fillRect(14, 29, 6, 3);
     }
@@ -140,89 +135,57 @@ export class SpriteRenderer {
   }
 
   /**
-   * Draw Dola's Pirate Flapter (鼓翼機 - The Rescue Target)
+   * Draw Granny Marge's patchwork hot-air balloon (the rescue target)
    */
-  public static drawFlapter(ctx: CanvasRenderingContext2D, x: number, y: number, frame: number) {
+  public static drawBalloon(ctx: CanvasRenderingContext2D, x: number, y: number, frame: number) {
     ctx.save();
     ctx.translate(Math.round(x), Math.round(y));
-
-    // Flapter bobbing in the air
-    const bob = Math.sin(frame * 0.1) * 3;
+    const bob = Math.sin(frame * 0.08) * 3;
     ctx.translate(0, bob);
 
-    // 1. Insectoid High-Speed Wings (Rapid Flutter)
-    const wingAngle = Math.sin(frame * 0.8) * 0.45;
-    ctx.save();
-    ctx.strokeStyle = 'rgba(200, 240, 255, 0.85)';
-    ctx.lineWidth = 2.5;
-
-    // Left wings
+    // Envelope with striped patches
+    const stripes = ['#f59e0b', '#ef4444', '#f8fafc', '#3b82f6', '#22c55e'];
+    for (let i = 0; i < 5; i++) {
+      ctx.fillStyle = stripes[i];
+      ctx.beginPath();
+      ctx.ellipse(26, -14, 22 - i * 4.4, 24, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Ropes
+    ctx.strokeStyle = '#78716c';
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(14, 12);
-    ctx.lineTo(-18, 12 - Math.sin(wingAngle) * 16);
-    ctx.lineTo(-12, 18 - Math.sin(wingAngle) * 10);
-    ctx.closePath();
+    ctx.moveTo(8, 2); ctx.lineTo(16, 16);
+    ctx.moveTo(44, 2); ctx.lineTo(36, 16);
     ctx.stroke();
-
-    // Right wings
-    ctx.beginPath();
-    ctx.moveTo(34, 12);
-    ctx.lineTo(66, 12 + Math.sin(wingAngle) * 16);
-    ctx.lineTo(60, 18 + Math.sin(wingAngle) * 10);
-    ctx.closePath();
-    ctx.stroke();
-    ctx.restore();
-
-    // 2. Bronze Cockpit / Fuselage
-    ctx.fillStyle = '#d97706'; // Golden amber metal hull
-    ctx.beginPath();
-    ctx.roundRect(8, 10, 36, 18, 6);
-    ctx.fill();
-
-    // Cockpit trim
-    ctx.fillStyle = '#b45309';
-    ctx.fillRect(12, 20, 28, 4);
-
-    // Glass windshield
-    ctx.fillStyle = '#67e8f9';
-    ctx.fillRect(24, 6, 12, 6);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(26, 7, 3, 2);
-
-    // Dola's iconic pink twin braided buns peeking out!
-    ctx.fillStyle = '#ec4899'; // Dola pink hair
-    ctx.fillRect(16, 4, 6, 6);
-    ctx.fillRect(12, 2, 4, 4);
-    ctx.fillRect(20, 2, 4, 4);
-
-    // Twin exhausts with animated smoke
-    ctx.fillStyle = '#475569';
-    ctx.fillRect(4, 15, 6, 5);
-    ctx.fillRect(4, 21, 6, 5);
-
-    // Exhaust smoke puffs
-    const smokeSize = 2 + (frame % 8) * 0.5;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
-    ctx.beginPath();
-    ctx.arc(-2 - (frame % 10), 17 + Math.sin(frame * 0.2), smokeSize, 0, Math.PI * 2);
-    ctx.arc(-4 - (frame % 12), 23 + Math.cos(frame * 0.2), smokeSize, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Beacon light on top
-    const beacon = frame % 20 < 10 ? '#ef4444' : '#fee2e2';
-    ctx.fillStyle = beacon;
-    ctx.fillRect(28, 2, 4, 4);
-
-    // Target extraction text tag
+    // Wicker basket
+    ctx.fillStyle = '#a16207';
+    ctx.fillRect(15, 16, 22, 12);
+    ctx.fillStyle = '#854d0e';
+    ctx.fillRect(15, 20, 22, 2);
+    ctx.fillRect(15, 25, 22, 1);
+    // Granny Marge peeking out (grey bun, round glasses)
+    ctx.fillStyle = '#d4d4d8';
+    ctx.fillRect(20, 9, 8, 6);
+    ctx.fillRect(22, 7, 4, 3);
+    ctx.fillStyle = '#fed7aa';
+    ctx.fillRect(21, 12, 6, 4);
+    ctx.fillStyle = '#1c1917';
+    ctx.fillRect(22, 13, 1, 1);
+    ctx.fillRect(25, 13, 1, 1);
+    // Burner flame flicker
+    if (frame % 16 < 8) {
+      ctx.fillStyle = '#fb923c';
+      ctx.fillRect(24, 8, 3, 4);
+    }
     ctx.fillStyle = '#fef08a';
     ctx.font = '8px "Press Start 2P", monospace';
-    ctx.fillText('ESCAPE!', 2, -8);
-
+    ctx.fillText('ESCAPE!', 2, -44);
     ctx.restore();
   }
 
   /**
-   * Draw Muska's Secret Agent (Agent in black suit and sunglasses)
+   * Draw an Iron Baron guard (brass helmet, red coat)
    */
   public static drawSoldier(ctx: CanvasRenderingContext2D, s: Soldier, frame: number) {
     ctx.save();
@@ -241,36 +204,33 @@ export class SpriteRenderer {
       ctx.rotate(0.1);
     }
 
-    // Black Suit Jacket
-    ctx.fillStyle = '#0f172a';
+    // Iron Baron guard: rust-red coat with brass buttons
+    ctx.fillStyle = '#7f1d1d';
     ctx.fillRect(2, 8, 12, 14);
-
-    // White shirt collar & thin black tie
-    ctx.fillStyle = '#f8fafc';
-    ctx.fillRect(7, 8, 3, 4);
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(8, 10, 1, 6);
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(7, 10, 2, 2);
+    ctx.fillRect(7, 14, 2, 2);
 
     // Face
-    ctx.fillStyle = '#fbcfe8';
-    ctx.fillRect(4, 2, 8, 6);
+    ctx.fillStyle = '#fed7aa';
+    ctx.fillRect(4, 3, 8, 5);
 
-    // Black Fedora / slick hair
-    ctx.fillStyle = '#020617';
-    ctx.fillRect(3, 0, 10, 3);
-    ctx.fillRect(1, 2, 14, 2);
+    // Round brass helmet with spike
+    ctx.fillStyle = '#b45309';
+    ctx.fillRect(3, 0, 10, 4);
+    ctx.fillRect(7, -3, 2, 3);
 
-    // Sunglasses
-    ctx.fillStyle = '#000000';
-    ctx.fillRect(7, 4, 5, 2);
+    // Moustache
+    ctx.fillStyle = '#292524';
+    ctx.fillRect(8, 6, 4, 1);
 
     // Legs (patrol walk cycle)
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = '#44403c';
     const legOffset = Math.sin(frame * 0.25) * 2;
     ctx.fillRect(3, 22, 4, 6 + legOffset);
     ctx.fillRect(9, 22, 4, 6 - legOffset);
 
-    // Weapon/Dart Gun in hand
+    // Net launcher in hand
     ctx.fillStyle = '#64748b';
     ctx.fillRect(12, 13, 5, 3);
 
@@ -278,49 +238,43 @@ export class SpriteRenderer {
   }
 
   /**
-   * Draw Ancient Robot Soldier (巨神兵) in Background
+   * Draw a mossy stone owl guardian statue in the background
    */
   public static drawRobotSilhouette(ctx: CanvasRenderingContext2D, x: number, y: number, frame: number) {
     ctx.save();
     ctx.translate(Math.round(x), Math.round(y));
-
-    // Ancient green mossy patina
-    ctx.fillStyle = '#2d4a3e';
-
-    // Slender tall body
-    ctx.fillRect(16, 24, 18, 48);
-
-    // Broad iconic curved shoulders
+    ctx.fillStyle = '#3f4a3c';
+    // Pedestal
+    ctx.fillRect(6, 62, 38, 12);
+    // Body
     ctx.beginPath();
-    ctx.roundRect(4, 20, 42, 12, 6);
+    ctx.ellipse(25, 40, 17, 24, 0, 0, Math.PI * 2);
     ctx.fill();
-
-    // Round head
+    // Ear tufts
     ctx.beginPath();
-    ctx.arc(25, 14, 10, 0, Math.PI * 2);
+    ctx.moveTo(11, 22); ctx.lineTo(13, 8); ctx.lineTo(20, 18);
+    ctx.moveTo(39, 22); ctx.lineTo(37, 8); ctx.lineTo(30, 18);
     ctx.fill();
-
-    // Long spindly automaton arms
-    ctx.fillRect(6, 32, 6, 42);
-    ctx.fillRect(38, 32, 6, 42);
-
-    // Dual glowing red sensor eyes
-    const eyeGlow = frame % 30 < 24 ? '#ef4444' : '#7f1d1d';
-    ctx.fillStyle = eyeGlow;
-    ctx.fillRect(20, 12, 3, 3);
-    ctx.fillRect(27, 12, 3, 3);
-
-    // Cute ancient flower growing on shoulder
-    ctx.fillStyle = '#22c55e';
-    ctx.fillRect(10, 16, 2, 4);
-    ctx.fillStyle = '#f43f5e';
-    ctx.fillRect(9, 14, 4, 2);
-
+    // Big round eyes that softly glow
+    const glow = frame % 60 < 50 ? '#a3e635' : '#4d7c0f';
+    ctx.fillStyle = '#2b3428';
+    ctx.beginPath();
+    ctx.arc(18, 28, 6, 0, Math.PI * 2);
+    ctx.arc(32, 28, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = glow;
+    ctx.fillRect(17, 27, 3, 3);
+    ctx.fillRect(31, 27, 3, 3);
+    // Moss and a little flower
+    ctx.fillStyle = '#4d7c0f';
+    ctx.fillRect(8, 58, 12, 4);
+    ctx.fillStyle = '#f472b6';
+    ctx.fillRect(36, 56, 3, 3);
     ctx.restore();
   }
 
   /**
-   * Draw Platform (Ancient Laputa Stone, Crumbling, or Metal)
+   * Draw Platform (ancient stone, crumbling, or metal)
    */
   public static drawPlatform(ctx: CanvasRenderingContext2D, p: Platform, frame: number) {
     if (p.crumbled && (p.opacity ?? 0) <= 0) return;
@@ -360,7 +314,7 @@ export class SpriteRenderer {
         ctx.fillRect(Math.random() * p.w, p.h + 2, 2, 3);
       }
     } else {
-      // Royal Ancient Laputa Stone with Lush Green Vines
+      // Ancient stone with lush green vines
       ctx.fillStyle = '#4d5b40'; // Deep antique moss stone
       ctx.fillRect(0, 0, p.w, p.h);
 
@@ -368,7 +322,7 @@ export class SpriteRenderer {
       ctx.fillStyle = '#84a956';
       ctx.fillRect(0, 0, p.w, 4);
 
-      // Inlaid golden Laputa glyph pattern
+      // Inlaid golden glyph pattern
       ctx.fillStyle = '#36402d';
       for (let bx = 0; bx < p.w; bx += 24) {
         ctx.fillRect(bx, 4, 2, p.h - 4);
@@ -387,7 +341,7 @@ export class SpriteRenderer {
   }
 
   /**
-   * Draw Collectibles (Levistone Shard, Ancient Medallion, Smoke Bomb)
+   * Draw collectibles (glowstone shard, medallion, smoke bomb)
    */
   public static drawGem(ctx: CanvasRenderingContext2D, gem: Gem, frame: number) {
     if (gem.collected) return;
@@ -397,7 +351,7 @@ export class SpriteRenderer {
     ctx.translate(Math.round(gem.x), Math.round(gem.y + floatY));
 
     if (gem.type === 'shard') {
-      // 飛行石碎片 (Aetherium Levistone Shard) - Glowing Octahedron
+      // Glowstone shard - glowing octahedron
       ctx.shadowColor = '#38bdf8';
       ctx.shadowBlur = 10;
 
@@ -420,7 +374,7 @@ export class SpriteRenderer {
       ctx.closePath();
       ctx.fill();
     } else if (gem.type === 'medallion') {
-      // Ancient Laputa Gold Medallion
+      // Ancient gold medallion
       ctx.shadowColor = '#fbbf24';
       ctx.shadowBlur = 12;
 
@@ -434,7 +388,7 @@ export class SpriteRenderer {
       ctx.arc(0, 0, 5, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#78350f';
+      ctx.fillStyle = '#292524';
       ctx.fillRect(-2, -2, 4, 4);
     } else if (gem.type === 'bomb') {
       // Pirate Smoke Grenade
@@ -498,7 +452,7 @@ export class SpriteRenderer {
   }
 
   /**
-   * Draw Updraft Steam / Aetherium Wind Vent
+   * Draw Updraft Steam / wind vent
    */
   public static drawWindVent(ctx: CanvasRenderingContext2D, vent: { x: number; y: number; w: number; h: number }, frame: number) {
     ctx.save();

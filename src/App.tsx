@@ -63,7 +63,7 @@ export default function App() {
             href="/"
             className="text-sm sm:text-base font-pixel tracking-wider text-cyan-400 hover:text-cyan-300 transition-colors"
           >
-            LAPUTA 1986
+            SKYREEF 1986
           </a>
 
           {/* Zone 2: Clean text navigation links */}
@@ -125,7 +125,7 @@ export default function App() {
             [鍵盤操作] 左右鍵移動 · [SPACE] 跳躍並<strong>長按懸浮滯空</strong> · [E] 施放煙霧彈 · [P] 暫停 · [M] 靜音 · [R] 重生
           </p>
           <p className="text-slate-500 text-[11px]">
-            空中城堡即將崩解，避開墜落巨石與黑衣特務，在倒數歸零前搭上頂層朵拉一族的鼓翼機！
+            浮空島即將崩落，避開墜落巨石與鐵盔衛兵，在倒數歸零前搭上頂層瑪格奶奶的熱氣球！
           </p>
         </div>
       </main>
@@ -134,7 +134,7 @@ export default function App() {
       <footer className="w-full border-t border-slate-900 bg-slate-950 px-6 py-4 text-center text-xs text-slate-500 font-mono">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>
-            向 1986 年吉卜力工作室經典動畫電影《天空之城》（Tenkū no Shiro Rapyuta）致敬
+            原創 8-bit 復古街機遊戲 · 浮空島大脫逃
           </span>
           <span>
             Pure Canvas & 8-Bit Web Audio Synthesizer · 1986 Arcade Edition

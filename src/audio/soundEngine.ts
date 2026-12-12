@@ -1,5 +1,5 @@
 /**
- * 8-Bit Chiptune Sound Engine for Laputa: The Great Escape 1986
+ * 8-Bit Chiptune Sound Engine for Skyreef Escape
  * Pure Web Audio API synthesizers for SFX & BGM.
  */
 
@@ -298,7 +298,7 @@ class SoundEngine {
     if (!this.ctx || !this.sfxGain) return;
 
     const now = this.ctx.currentTime;
-    // Heroic Ghibli ending progression
+    // Heroic ending progression
     const notes = [
       { f: 523.25, d: 0.15 }, // C5
       { f: 587.33, d: 0.15 }, // D5
@@ -331,7 +331,7 @@ class SoundEngine {
     });
   }
 
-  // --- 8-Bit Chiptune Background Music (Laputa Theme Arrangement) ---
+  // --- 8-Bit Chiptune Background Music (original theme) ---
 
   // Note frequency helper
   private noteFreq(note: string): number {
@@ -367,12 +367,12 @@ class SoundEngine {
 
     const stepDuration = 60 / (this.bgmBpm * 2); // 16th-note subdivision
 
-    // 32-step melody inspired by Castle in the Sky "Carrying You" theme
+    // Original 32-step adventure melody
     const melodyTrack = [
-      'A4', 'REST', 'B4', 'REST', 'C5', 'REST', 'B4', 'C5',
-      'D5', 'REST', 'C5', 'REST', 'B4', 'REST', 'G4', 'REST',
-      'E4', 'REST', 'A4', 'REST', 'G4', 'REST', 'F4', 'E4',
-      'D4', 'REST', 'E4', 'F4', 'E4', 'REST', 'REST', 'REST'
+      'E4', 'REST', 'G4', 'A4', 'REST', 'G4', 'E4', 'REST',
+      'D4', 'E4', 'G4', 'REST', 'C5', 'REST', 'A4', 'REST',
+      'G4', 'REST', 'A4', 'C5', 'REST', 'D5', 'C5', 'A4',
+      'G4', 'REST', 'E4', 'REST', 'D4', 'REST', 'REST', 'REST'
     ];
 
     const bassTrack = [

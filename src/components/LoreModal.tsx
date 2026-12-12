@@ -18,10 +18,10 @@ export const LoreModal: React.FC<LoreModalProps> = ({ isOpen, onClose }) => {
             <BookOpen className="w-6 h-6 text-sky-400" />
             <div>
               <h2 className="text-base font-bold text-sky-300 font-pixel tracking-wide">
-                LAPUTA : THE GREAT ESCAPE 1986
+                SKYREEF ESCAPE 1986
               </h2>
               <p className="text-xs text-slate-400 mt-0.5 font-mono">
-                1986 年吉卜力經典動畫《天空之城》致敬資料館與操作指引
+                浮空島大脫逃 資料館與操作指引
               </p>
             </div>
           </div>
@@ -42,9 +42,9 @@ export const LoreModal: React.FC<LoreModalProps> = ({ isOpen, onClose }) => {
               故事背景 (STORY PROLOGUE)
             </h3>
             <p className="text-slate-300 text-xs leading-relaxed">
-              當古老毀滅咒語「巴魯斯（バルス）」被唸出時，束縛在拉普達核心的邪惡王座與武裝要塞瞬間瓦解崩落！
-              巴魯（Pazu）背負著昏迷後甦醒的希達（Sheeta），必須在整個空中城堡徹底分崩離析前，
-              穿越崩解的懸浮長廊與巡邏特務，登上空賊朵拉一族的鼓翼機（Flapter）逃出生天！
+              浮空島「雲礁」深處的古老引擎突然過載，整座漂浮在雲海上的石造城市開始崩落！
+              少年技師洛克（Rook）背著扭傷腳的好友小雀（Wren），必須在整座浮空島徹底解體前，
+              穿越崩解的懸浮長廊、避開鐵男爵的衛兵，登上瑪格奶奶的熱氣球逃出生天！
             </p>
           </div>
 
@@ -62,13 +62,13 @@ export const LoreModal: React.FC<LoreModalProps> = ({ isOpen, onClose }) => {
               <div className="p-3 bg-slate-800/80 rounded border border-slate-700">
                 <span className="font-bold text-amber-400 font-mono">[SPACE / W / ↑] 跳躍與懸浮</span>
                 <p className="text-slate-300 mt-1">
-                  著地時計為跳躍；<strong>在空中持續長按</strong>可發動「飛行石懸浮」，大幅減緩下墜速度，橫越無底深淵！
+                  著地時計為跳躍；<strong>在空中持續長按</strong>可發動「浮光石懸浮」，大幅減緩下墜速度，橫越無底深淵！
                 </p>
               </div>
               <div className="p-3 bg-slate-800/80 rounded border border-slate-700">
-                <span className="font-bold text-emerald-400 font-mono">[E / B / ACTION] 煙霧彈 / 巴魯斯閃光</span>
+                <span className="font-bold text-emerald-400 font-mono">[E / B / ACTION] 煙霧彈</span>
                 <p className="text-slate-300 mt-1">
-                  拾取朵拉的海盜煙霧彈後可施放，使全螢幕特務暫時眩暈失去攻擊能力！
+                  拾取瑪格奶奶的煙霧彈後可施放，使全螢幕衛兵暫時眩暈失去攻擊能力！
                 </p>
               </div>
               <div className="p-3 bg-slate-800/80 rounded border border-slate-700">
@@ -86,19 +86,19 @@ export const LoreModal: React.FC<LoreModalProps> = ({ isOpen, onClose }) => {
             </h3>
             <div className="space-y-2 text-xs text-slate-300">
               <div className="flex items-start gap-2">
-                <span className="text-sky-400 font-bold">1. 飛行石能量槽 (LEVISTONE)：</span>
-                <span>長按空中浮空會消耗能量；腳踏實地時會自動緩慢回充，撿起青藍色水晶碎片可瞬間大幅充能！</span>
+                <span className="text-sky-400 font-bold">1. 浮光石能量槽 (GLOWSTONE)：</span>
+                <span>長按空中浮空會消耗能量；腳踏實地時會自動緩慢回充，撿起青綠色浮光石碎片可瞬間大幅充能！</span>
               </div>
               <div className="flex items-start gap-2">
                 <span className="text-amber-400 font-bold">2. 風化崩落石階 (CRUMBLING BRICKS)：</span>
                 <span>部分古代石板已經脆化，踏上 1.2 秒後會發抖並徹底墜落，切勿久留！</span>
               </div>
               <div className="flex items-start gap-2">
-                <span className="text-red-400 font-bold">3. 穆斯卡黑衣特務 (SECRET AGENTS)：</span>
-                <span>穿著西裝墨鏡的特務會在平台來回巡邏並發射暗器麻醉針，請藉由浮空繞過或使用煙霧彈擊暈。</span>
+                <span className="text-red-400 font-bold">3. 鐵男爵衛兵 (IRON GUARDS)：</span>
+                <span>戴著銅盔的衛兵會在平台來回巡邏並發射捕網，請藉由浮空繞過或使用煙霧彈擊暈。</span>
               </div>
               <div className="flex items-start gap-2">
-                <span className="text-cyan-400 font-bold">4. 上升聖石氣流 (AETHERIUM VENTS)：</span>
+                <span className="text-cyan-400 font-bold">4. 上升氣流 (UPDRAFT VENTS)：</span>
                 <span>從遺跡下層噴發的青色神秘升力氣流，踏入即可直接衝上半空！</span>
               </div>
             </div>
@@ -112,20 +112,20 @@ export const LoreModal: React.FC<LoreModalProps> = ({ isOpen, onClose }) => {
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
               <div className="p-2.5 bg-slate-800/60 rounded border border-slate-700/60">
-                <div className="font-bold text-sky-300">巴魯 (Pazu)</div>
-                <div className="text-[11px] text-slate-400 mt-1">熱血礦山小工，擅長攀爬與鼓翼機操控</div>
+                <div className="font-bold text-sky-300">洛克 (Rook)</div>
+                <div className="text-[11px] text-slate-400 mt-1">熱血的飛船見習技師，擅長攀爬與修理機械</div>
               </div>
               <div className="p-2.5 bg-slate-800/60 rounded border border-slate-700/60">
-                <div className="font-bold text-pink-300">希達 (Sheeta)</div>
-                <div className="text-[11px] text-slate-400 mt-1">拉普達王室繼承人，持有啟動懸浮的飛行石</div>
+                <div className="font-bold text-pink-300">小雀 (Wren)</div>
+                <div className="text-[11px] text-slate-400 mt-1">浮空島長大的女孩，隨身提著會發光的浮光石提燈</div>
               </div>
               <div className="p-2.5 bg-slate-800/60 rounded border border-slate-700/60">
-                <div className="font-bold text-amber-300">朵拉一族 (Dola)</div>
-                <div className="text-[11px] text-slate-400 mt-1">強悍的海盜船長，駕駛四翼鼓翼機待命接應</div>
+                <div className="font-bold text-amber-300">瑪格奶奶 (Granny Marge)</div>
+                <div className="text-[11px] text-slate-400 mt-1">退休的郵務飛行員，駕著補丁熱氣球在頂層接應</div>
               </div>
               <div className="p-2.5 bg-slate-800/60 rounded border border-slate-700/60">
-                <div className="font-bold text-slate-300">鼓翼機 (Flapter)</div>
-                <div className="text-[11px] text-slate-400 mt-1">模擬昆蟲翅膀高頻振動的極速小型飛行器</div>
+                <div className="font-bold text-slate-300">補丁熱氣球 (Balloon)</div>
+                <div className="text-[11px] text-slate-400 mt-1">用各色布料縫成的老熱氣球，比看起來更可靠</div>
               </div>
             </div>
           </div>

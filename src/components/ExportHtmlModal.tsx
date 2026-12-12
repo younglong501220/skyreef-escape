@@ -17,7 +17,7 @@ export const ExportHtmlModal: React.FC<ExportHtmlModalProps> = ({ isOpen, onClos
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>1986 天空之城：拉普達大脫逃 (Laputa: The Great Escape)</title>
+    <title>浮空島大脫逃 1986 (Skyreef Escape)</title>
     <style>
         * { box-sizing: border-box; user-select: none; }
         body {
@@ -73,8 +73,8 @@ export const ExportHtmlModal: React.FC<ExportHtmlModalProps> = ({ isOpen, onClos
 </div>
 
 <div class="controls-hint">
-    [← / → / A / D] 移動 | [SPACE / W / ↑] 跳躍（空中按住啟動飛行石懸浮） | [R] 重新開始<br>
-    ※ 避開墜落巨石與特務，蒐集飛行石碎片，限時內逃往頂層朵拉海盜鼓翼機！
+    [← / → / A / D] 移動 | [SPACE / W / ↑] 跳躍（空中按住啟動浮光石懸浮） | [R] 重新開始<br>
+    ※ 避開墜落巨石與衛兵，蒐集浮光石碎片，限時內逃往頂層的熱氣球！
 </div>
 
 <script>
@@ -330,7 +330,7 @@ function draw() {
         }
     });
 
-    // Flapter Target
+    // Balloon target
     ctx.fillStyle = '#e5a93b';
     ctx.fillRect(520, 50, 46, 24);
     ctx.fillStyle = '#a33827';
@@ -392,7 +392,7 @@ function draw() {
     ctx.fillText(\`SCORE: \${score.toString().padStart(6, '0')}\`, 20, 28);
     ctx.fillText(\`TIME: \${timeLeft}s\`, 240, 28);
     
-    ctx.fillText(\`LEVISTONE:\`, 440, 28);
+    ctx.fillText(\`GLOWSTONE:\`, 440, 28);
     ctx.strokeStyle = '#38bdf8';
     ctx.strokeRect(550, 16, 70, 14);
     ctx.fillStyle = '#38bdf8';
@@ -405,11 +405,11 @@ function draw() {
         ctx.fillStyle = '#38bdf8';
         ctx.font = '28px "Courier New", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText("LAPUTA : GREAT ESCAPE", canvas.width / 2, 160);
+        ctx.fillText("SKYREEF ESCAPE", canvas.width / 2, 160);
         
         ctx.fillStyle = '#ffd700';
         ctx.font = '16px "Courier New", monospace';
-        ctx.fillText("1986 STUDIO GHIBLI TRIBUTE GAME", canvas.width / 2, 200);
+        ctx.fillText("ORIGINAL 8-BIT ARCADE ADVENTURE", canvas.width / 2, 200);
 
         ctx.fillStyle = '#fff';
         ctx.font = '18px "Courier New", monospace';
@@ -417,7 +417,7 @@ function draw() {
 
         ctx.fillStyle = '#aaa';
         ctx.font = '13px "Courier New", monospace';
-        ctx.fillText("巴魯斯咒語已發動，古城即將崩解！攜帶希達逃脫！", canvas.width / 2, 350);
+        ctx.fillText("古老引擎過載，浮空島即將崩落！背著小雀逃脫！", canvas.width / 2, 350);
         ctx.textAlign = 'left';
     } else if (gameState === 'GAMEOVER') {
         ctx.fillStyle = 'rgba(40, 0, 0, 0.85)';
@@ -440,7 +440,7 @@ function draw() {
         ctx.fillStyle = '#4ade80';
         ctx.font = '30px "Courier New", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText("BALUS! ESCAPE SUCCESSFUL!", canvas.width / 2, 180);
+        ctx.fillText("WE MADE IT! ESCAPE SUCCESSFUL!", canvas.width / 2, 180);
         
         ctx.fillStyle = '#ffd700';
         ctx.font = '18px "Courier New", monospace';
@@ -448,7 +448,7 @@ function draw() {
         
         ctx.fillStyle = '#fff';
         ctx.font = '15px "Courier New", monospace';
-        ctx.fillText("成功登上鼓翼機！拉普達的核心巨樹緩緩升入宇宙...", canvas.width / 2, 280);
+        ctx.fillText("成功登上熱氣球！浮空島緩緩沉入雲海...", canvas.width / 2, 280);
         ctx.fillText("PRESS [R] TO PLAY AGAIN", canvas.width / 2, 340);
         ctx.textAlign = 'left';
     }
@@ -480,7 +480,7 @@ loop();
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'laputa_great_escape_1986.html';
+    link.download = 'skyreef_escape_1986.html';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -509,7 +509,7 @@ loop();
           <p>
             你可以將此遊戲直接下載為純 <strong>.html</strong> 檔案（如{' '}
             <code className="px-1.5 py-0.5 bg-slate-800 text-sky-300 rounded">
-              laputa_escape.html
+              skyreef_escape.html
             </code>
             ），或複製完整代碼。在任何電腦雙擊檔案即可離線在瀏覽器中遊玩，無需安裝任何伺服器或套件！
           </p>

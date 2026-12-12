@@ -77,10 +77,10 @@ export const ArcadeCabinet: React.FC<ArcadeCabinetProps> = ({
           </div>
           <div>
             <h1 className="text-xs sm:text-sm md:text-base font-pixel text-glow-cyan text-cyan-300 tracking-wider">
-              LAPUTA 1986 : THE GREAT ESCAPE
+              SKYREEF ESCAPE 1986
             </h1>
             <p className="text-[10px] text-slate-400 font-mono hidden sm:block">
-              天空之城：拉普達大脫逃 · 8-BIT RETRO TRIBUTE
+              浮空島大脫逃 · 8-BIT RETRO ARCADE
             </p>
           </div>
         </div>
@@ -158,7 +158,7 @@ export const ArcadeCabinet: React.FC<ArcadeCabinetProps> = ({
           {/* Center Hint */}
           <div className="hidden sm:flex flex-col items-center text-center text-[10px] text-slate-400 font-pixel leading-relaxed">
             <span className="text-cyan-300">HOLD JUMP IN AIR TO HOVER</span>
-            <span className="text-slate-500">空中長按跳躍啟動飛行石浮空</span>
+            <span className="text-slate-500">空中長按跳躍啟動浮光石浮空</span>
           </div>
 
           {/* Virtual Action Buttons (Jump/Hover & Smoke Bomb) */}

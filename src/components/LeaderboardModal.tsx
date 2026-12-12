@@ -9,15 +9,16 @@ interface LeaderboardModalProps {
   onScoreSubmitted?: () => void;
 }
 
-const STORAGE_KEY = 'laputa_1986_high_scores';
+const STORAGE_KEY = 'skyreef_1986_high_scores';
+const LEGACY_KEY = 'laputa_1986_high_scores';
 
 const DEFAULT_SCORES: HighScore[] = [
-  { name: 'PAZ', score: 24500, stage: 3, date: '1986-08-02' },
-  { name: 'SHT', score: 19800, stage: 3, date: '1986-08-02' },
-  { name: 'DLA', score: 15200, stage: 2, date: '1986-08-02' },
-  { name: 'MSK', score: 11400, stage: 2, date: '1986-08-02' },
+  { name: 'ROK', score: 24500, stage: 3, date: '1986-08-02' },
+  { name: 'WRN', score: 19800, stage: 3, date: '1986-08-02' },
+  { name: 'MRG', score: 15200, stage: 2, date: '1986-08-02' },
+  { name: 'IRN', score: 11400, stage: 2, date: '1986-08-02' },
   { name: 'ROB', score: 8600, stage: 1, date: '1986-08-02' },
-  { name: 'HEN', score: 6200, stage: 1, date: '1986-08-02' },
+  { name: 'OWL', score: 6200, stage: 1, date: '1986-08-02' },
 ];
 
 export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({
@@ -32,7 +33,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({
 
   useEffect(() => {
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
+      const stored = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_KEY);
       if (stored) {
         setScores(JSON.parse(stored));
       } else {

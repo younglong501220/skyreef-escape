@@ -254,7 +254,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           if (Math.abs(p.vx) < 0.1) p.vx = 0;
         }
 
-        // Jump & Levistone Levitation (飛行石浮空)
+        // Jump & glowstone levitation
         p.isHovering = false;
         if (isJump) {
           if (p.grounded) {
@@ -272,7 +272,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               soundEngine.playHover();
             }
 
-            // Spawn floating levistone sparkles
+            // Spawn floating glowstone sparkles
             if (frame % 3 === 0) {
               particlesRef.current.push({
                 x: p.x + p.w / 2 + (Math.random() * 12 - 6),
@@ -287,7 +287,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
             }
           }
         } else {
-          // Slowly recharge levistone when not hovering
+          // Slowly recharge glowstone when not hovering
           if (p.grounded && p.hoverEnergy < p.maxHover) {
             p.hoverEnergy = Math.min(p.maxHover, p.hoverEnergy + 0.35);
           } else if (!p.grounded && p.hoverEnergy < p.maxHover) {
@@ -536,7 +536,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           if (c.x > canvas.width + 40) c.x = -c.w - 20;
         });
 
-        // Check Target Flapter extraction!
+        // Check balloon extraction!
         const exitX = stage.exitX;
         const exitY = stage.exitY;
         if (
@@ -573,7 +573,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Distant Laputa Ruins Silhouette & Aetherium Tree Root
+      // Distant floating ruins silhouette
       ctx.fillStyle = '#111e2e';
       ctx.beginPath();
       ctx.moveTo(0, 480);
@@ -586,7 +586,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       ctx.closePath();
       ctx.fill();
 
-      // Ancient Giant Aetherium Tree Trunk in background
+      // Ancient giant tree trunk in background
       ctx.fillStyle = '#162b42';
       ctx.beginPath();
       ctx.moveTo(250, 480);
@@ -597,7 +597,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       ctx.closePath();
       ctx.fill();
 
-      // Ancient Robot Soldier standing silently in background
+      // Stone owl statue in background
       SpriteRenderer.drawRobotSilhouette(ctx, 360, 380, frame);
 
       // Parallax drifting 8-bit clouds
@@ -618,8 +618,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         SpriteRenderer.drawPlatform(ctx, plat, frame);
       });
 
-      // Flapter Extraction craft
-      SpriteRenderer.drawFlapter(ctx, stage.exitX, stage.exitY, frame);
+      // Balloon extraction
+      SpriteRenderer.drawBalloon(ctx, stage.exitX, stage.exitY, frame);
 
       // Collectibles
       gemsRef.current.forEach((gem) => {
@@ -651,7 +651,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         ctx.globalAlpha = 1;
       });
 
-      // Player (Pazu + Sheeta)
+      // Player (Rook + Wren)
       if (gameState !== 'VICTORY') {
         SpriteRenderer.drawPlayer(ctx, p, frame);
       }
@@ -673,7 +673,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       ctx.fillStyle = '#fbbf24';
       ctx.fillText(`ACT:${currentAct}/3`, 330, 24);
 
-      // 4. Levistone Energy Gauge
+      // 4. Glowstone energy gauge
       ctx.fillStyle = '#38bdf8';
       ctx.fillText(`AETHER`, 425, 24);
       ctx.strokeStyle = '#38bdf8';
@@ -703,11 +703,11 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         // Title
         ctx.fillStyle = '#38bdf8';
         ctx.font = '20px "Press Start 2P", monospace';
-        ctx.fillText('LAPUTA : GREAT ESCAPE', canvas.width / 2, 140);
+        ctx.fillText('SKYREEF ESCAPE', canvas.width / 2, 140);
 
         ctx.fillStyle = '#fbbf24';
         ctx.font = '10px "Press Start 2P", monospace';
-        ctx.fillText('1986 STUDIO GHIBLI ARCADE TRIBUTE', canvas.width / 2, 175);
+        ctx.fillText('ORIGINAL 8-BIT ARCADE ADVENTURE', canvas.width / 2, 175);
 
         // Flash message
         if (Math.floor(frame / 25) % 2 === 0) {
@@ -718,9 +718,9 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
         ctx.fillStyle = '#94a3b8';
         ctx.font = '9px "Press Start 2P", monospace';
-        ctx.fillText('HOLD [SPACE] IN AIR FOR LEVISTONE HOVER', canvas.width / 2, 320);
+        ctx.fillText('HOLD [SPACE] IN AIR FOR GLOWSTONE HOVER', canvas.width / 2, 320);
         ctx.fillText('AVOID PATROLLING AGENTS & COLLAPSING RUINS', canvas.width / 2, 345);
-        ctx.fillText('REACH DOLA PIRATE FLAPTER AT SUMMIT!', canvas.width / 2, 370);
+        ctx.fillText('REACH THE BALLOON AT THE SUMMIT!', canvas.width / 2, 370);
 
         ctx.textAlign = 'left';
       } else if (gameState === 'PAUSED') {
@@ -789,7 +789,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         // Floating giant tree of life ascending to space
         ctx.fillStyle = '#4ade80';
         ctx.font = '16px "Press Start 2P", monospace';
-        ctx.fillText('BALUS! ESCAPE SUCCESSFUL!', canvas.width / 2, 140);
+        ctx.fillText('WE MADE IT! ESCAPE SUCCESSFUL!', canvas.width / 2, 140);
 
         ctx.fillStyle = '#fbbf24';
         ctx.font = '12px "Press Start 2P", monospace';
@@ -797,8 +797,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
         ctx.fillStyle = '#38bdf8';
         ctx.font = '9px "Press Start 2P", monospace';
-        ctx.fillText('成功登上鼓翼機！拉普達的核心巨樹緩緩升入宇宙...', canvas.width / 2, 240);
-        ctx.fillText('巴魯與希達迎向充滿光明的未來。', canvas.width / 2, 265);
+        ctx.fillText('成功登上熱氣球！浮空島緩緩沉入雲海...', canvas.width / 2, 240);
+        ctx.fillText('洛克與小雀迎向新的冒險。', canvas.width / 2, 265);
 
         if (Math.floor(frame / 20) % 2 === 0) {
           ctx.fillStyle = '#ffffff';

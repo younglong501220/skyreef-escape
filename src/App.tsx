@@ -56,7 +56,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
       {/* 3-Zone Top Bar Contract */}
-      <header className="w-full border-b border-slate-800 bg-slate-950/80 backdrop-blur-md px-6 py-3.5 z-40 sticky top-0">
+      <header data-lf="static" className="w-full border-b border-slate-800 bg-slate-950/80 backdrop-blur-md px-6 py-3.5 z-40 sticky top-0">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           {/* Zone 1: Single text element wordmark */}
           <a

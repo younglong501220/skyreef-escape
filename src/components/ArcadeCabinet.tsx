@@ -122,7 +122,7 @@ export const ArcadeCabinet: React.FC<ArcadeCabinetProps> = ({
       {/* Arcade Lower Control Panel & Mobile Virtual Touch Buttons */}
       <div className="w-full bg-gradient-to-t from-slate-950 via-slate-900 to-slate-800 border-x-4 border-b-4 border-slate-700 rounded-b-2xl p-4 shadow-2xl flex flex-col gap-4">
         {/* On-screen Touch Controls (Super useful on mobile & tablet, also testable with mouse) */}
-        <div className="flex items-center justify-between gap-4 px-2 py-2 bg-slate-950/70 border border-slate-800 rounded-xl">
+        <div data-lf="controls" className="flex items-center justify-between gap-4 px-2 py-2 bg-slate-950/70 border border-slate-800 rounded-xl">
           {/* Virtual D-Pad (Left / Right) */}
           <div className="flex items-center gap-2">
             <button
@@ -156,7 +156,7 @@ export const ArcadeCabinet: React.FC<ArcadeCabinetProps> = ({
           </div>
 
           {/* Center Hint */}
-          <div className="hidden sm:flex flex-col items-center text-center text-[10px] text-slate-400 font-pixel leading-relaxed">
+          <div data-lf="hide" className="hidden sm:flex flex-col items-center text-center text-[10px] text-slate-400 font-pixel leading-relaxed">
             <span className="text-cyan-300">HOLD JUMP IN AIR TO HOVER</span>
             <span className="text-slate-500">空中長按跳躍啟動浮光石浮空</span>
           </div>

@@ -16,7 +16,7 @@ export const CrtOverlay: React.FC<CrtOverlayProps> = ({ settings, children }) =>
       : 'none';
 
   return (
-    <div className="relative inline-block overflow-hidden rounded-xl bg-black shadow-[0_0_50px_rgba(0,0,0,0.9)] border-4 border-slate-800">
+    <div data-lf="frame" className="relative inline-block overflow-hidden rounded-xl bg-black shadow-[0_0_50px_rgba(0,0,0,0.9)] border-4 border-slate-800">
       {/* Game Content Viewport */}
       <div
         className={`relative transition-all duration-300 ${settings.flicker ? 'crt-flicker' : ''}`}
